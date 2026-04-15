@@ -1,0 +1,16 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: sample-app
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - main-gateway
+
+  http:
+  - route:
+    - destination:
+        host: sample-app
+        port:
+          number: 80

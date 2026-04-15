@@ -1,0 +1,16 @@
+name: Terraform
+
+on:
+  push:
+    paths:
+    - infra/**
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - run: terraform init
+    - run: terraform apply -auto-approve

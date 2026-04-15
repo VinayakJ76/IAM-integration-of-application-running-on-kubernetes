@@ -1,0 +1,11 @@
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: platform-istio
+spec:
+  profile: default
+
+  values:
+    global:
+      mtls:
+        enabled: true

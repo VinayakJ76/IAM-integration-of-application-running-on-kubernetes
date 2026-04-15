@@ -1,0 +1,20 @@
+name: Deploy Platform
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Setup kubectl
+      uses: azure/setup-kubectl@v3
+
+    - name: Deploy manifests
+      run: |
+        kubectl apply -f platform/istio/
+        kubectl apply -f platform/apps/
